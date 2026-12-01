@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Bankruptcy",
+  "version": "0.1.0",
+  "description": "Sort every open tab into read now, save for later, or close, then close the ones you don't need.",
+  "permissions": [
+    "tabs",
+    "bookmarks",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://YOUR-APP.vercel.app/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Tab Bankruptcy",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "minimum_chrome_version": "116"
+}

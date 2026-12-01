@@ -1,0 +1,29 @@
+{
+  "name": "tab-bankruptcy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "bench": "tsx --env-file=.env.local scripts/benchmark.ts",
+    "feedback": "tsx --env-file=.env.local scripts/feedback-report.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.35.0",
+    "linkedom": "^0.18.9",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

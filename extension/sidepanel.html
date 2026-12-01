@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Bankruptcy</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main>
+      <h1 id="display" data-state="idle">Tab bankruptcy</h1>
+      <p id="count" class="lede">Counting your tabs</p>
+
+      <label for="focus" class="sr-only">What you're focused on this week (optional)</label>
+      <input id="focus" type="text" maxlength="200" placeholder="What are you focused on this week? (optional)" />
+      <button id="sort" class="primary" type="button">Sort my tabs</button>
+
+      <div id="duplicates" class="callout" hidden>
+        <p id="duplicates-text"></p>
+        <button id="close-duplicates" type="button" class="action">Close duplicates</button>
+      </div>
+
+      <section id="result" aria-live="polite">
+        <p id="summary" class="summary"></p>
+        <p id="error" class="error" hidden></p>
+        <button id="next-batch" type="button" class="action" hidden></button>
+        <div id="groups"></div>
+      </section>
+
+      <div class="footer">
+        <label class="share">
+          <input id="share" type="checkbox" />
+          <span>Share how I sort my tabs to help improve the verdicts</span>
+        </label>
+        <p>
+          Off by default. When on, it sends each sorted tab's address, the AI's verdict, and whether you moved,
+          bookmarked, or closed it, tied to a random ID rather than your name or account.
+        </p>
+        <p>
+          Sorting sends your tab addresses (not their contents or your logins) to the Tab Bankruptcy server, which
+          reads each public page once. Pinned tabs and tabs playing audio are left alone.
+        </p>
+      </div>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
