@@ -161,6 +161,25 @@ body {
   color: var(--muted);
 }
 
+.hint {
+  margin: 0.875rem 0 0;
+  max-width: 38rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--clock);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9375rem;
+}
+
+.sample a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.sample + .sample {
+  margin-top: 0.375rem;
+}
+
 .sample button,
 .copy {
   border: 0;

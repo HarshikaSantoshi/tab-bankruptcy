@@ -72,6 +72,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [hint, setHint] = useState("");
 
   const abortRef = useRef<AbortController | null>(null);
   const startRef = useRef(0);
@@ -206,10 +207,18 @@ export default function Home() {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!text.trim()) {
+      setHint(
+        "Paste your tab links into the box first. Websites can't see your other tabs, so on Chrome the extension reads them for you, and on iPhone you can copy a tab group's links in Safari.",
+      );
+      return;
+    }
+    setHint("");
     void sortTabs(text);
   }
 
   function trySample() {
+    setHint("");
     setText(SAMPLE_TABS);
     void sortTabs(SAMPLE_TABS);
   }
@@ -278,7 +287,10 @@ export default function Home() {
           spellCheck={false}
           placeholder="Paste your tabs here. Anything with links in it works."
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (hint) setHint("");
+          }}
         />
         <div className="ask-row">
           <label htmlFor="focus" className="sr-only">
@@ -292,11 +304,17 @@ export default function Home() {
             value={focus}
             onChange={(e) => setFocus(e.target.value)}
           />
-          <button type="submit" disabled={busy || !text.trim()}>
+          <button type="submit" disabled={busy}>
             {busy ? "Sorting" : "Sort my tabs"}
           </button>
         </div>
       </form>
+
+      {hint && (
+        <p className="hint" role="status">
+          {hint}
+        </p>
+      )}
 
       <p className="sample">
         No tabs handy?{" "}
@@ -304,6 +322,12 @@ export default function Home() {
           Try a sample pile
         </button>
       </p>
+      {REPO_URL && (
+        <p className="sample">
+          On Chrome? <a href={`${REPO_URL}#install-the-chrome-extension`}>The extension</a> reads your open tabs and
+          closes the ones you don&rsquo;t need.
+        </p>
+      )}
 
       <section className="result" aria-live="polite" aria-busy={busy}>
         {phase === "error" && <p className="error">{error}</p>}
