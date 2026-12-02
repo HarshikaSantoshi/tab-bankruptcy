@@ -1,6 +1,6 @@
 // Change this to your deployed app before loading the extension.
 // For local testing, use "http://localhost:3000" while `npm run dev` is running.
-const API_BASE = "http://localhost:3000";
+const API_BASE = "https://tab-bankruptcy.vercel.app/";
 const BATCH_SIZE = 20; // must match MAX_TABS on the server
 const TRACKING_PARAMS = /^(utm_[a-z]+|fbclid|gclid|mc_cid|mc_eid|ref_src|igshid|si)$/i;
 

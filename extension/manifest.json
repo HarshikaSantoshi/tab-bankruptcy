@@ -10,7 +10,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://YOUR-APP.vercel.app/*",
+    "https://tab-bankruptcy.vercel.app/*",
     "http://localhost:3000/*"
   ],
   "background": {
